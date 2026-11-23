@@ -1,0 +1,5 @@
+{% extends "pacientes/base.html" %}
+{% block titulo %}Eliminar paciente{% endblock %}
+{% block contenido %}
+<h1>Eliminar paciente</h1><p>¿Quieres eliminar el registro de <strong>{{ object }}</strong>?</p><form method="post">{% csrf_token %}<div class="acciones"><button class="peligro">Confirmar eliminación</button><a href="{% url 'listado' %}">Cancelar</a></div></form>
+{% endblock %}

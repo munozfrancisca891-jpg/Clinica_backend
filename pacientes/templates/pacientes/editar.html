@@ -1,0 +1,6 @@
+{% extends "pacientes/base.html" %}
+{% block titulo %}Editar paciente{% endblock %}
+{% block contenido %}
+<h1>Editar paciente</h1><p>{{ object }}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<div class="acciones"><button>Guardar cambios</button><a href="{% url 'listado' %}">Cancelar</a></div></form>
+{% endblock %}

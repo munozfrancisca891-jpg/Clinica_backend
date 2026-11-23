@@ -1,0 +1,11 @@
+* {box-sizing:border-box}
+body {margin:0;background:#f2f7f5;color:#193b39;font:1rem/1.55 "Source Sans 3","Segoe UI",sans-serif}
+header {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 6%;background:#104642;color:white}
+header strong {font-size:1.3rem} nav,.acciones {display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+a {color:#06665c} nav a {color:white}
+main {max-width:1080px;margin:clamp(1rem,6vw,5rem) auto;padding:clamp(1rem,4vw,3rem);background:white;border-top:4px solid #258574}
+h1 {font: bold clamp(2rem,5vw,3.4rem)/1.1 Georgia,serif;margin:0 0 1.25rem}
+.boton,button {display:inline-block;background:#10685b;color:white;padding:.7rem 1.1rem;border:0;border-radius:5px;font:inherit;text-decoration:none;cursor:pointer}
+.peligro {background:#98382c}.errorlist {color:#942e27} label {display:block;font-weight:600}
+input {font:inherit;padding:.55rem;border:1px solid #879c99;border-radius:4px;width:min(100%,30rem)}
+.tabla {overflow:auto;margin-top:1.5rem}table {border-collapse:collapse;width:100%}th,td {text-align:left;padding:.8rem;border-bottom:1px solid #d5e4df}th {background:#eef6f2}
