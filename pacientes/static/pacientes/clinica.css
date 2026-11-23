@@ -1,35 +1,39 @@
-* { box-sizing: border-box; }
-:root { --tinta: #142e48; --azul: #183f65; --menta: #b2ecdc; --borde: #d5dfdf; }
-body { margin: 0; background: #f3f6f5; color: var(--tinta); font: 1rem/1.55 "Source Sans 3","Segoe UI",sans-serif; }
-header { background: white; border-bottom: 1px solid var(--borde); display: flex; align-items: center; justify-content: space-between; padding: .9rem max(5vw,calc((100vw - 1120px)/2)); gap: 1rem; }
-.marca { display: flex; gap: .65rem; align-items: center; font-weight: 750; font-size: 1.15rem; white-space: nowrap; }
-.marca span { background: var(--azul); color: var(--menta); border-radius: 9px; padding: .1rem .5rem; }
-a { color: var(--azul); } header a,.boton,.directorio { text-decoration: none; }
-nav,.acciones,.cabecera { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-nav a { padding: .35rem .6rem; } nav a[aria-current] { background: #e0f3ed; border-radius: 6px; }
-main { width: min(1120px,92%); margin: clamp(1.5rem,5vw,4rem) auto; }
-h1,h2 { line-height: 1.12; margin: 0; }
-h1 { font-size: clamp(2rem,4vw,3.4rem); letter-spacing: -.045em; } h2 { font-size: 1.45rem; }
-p { margin: .55rem 0 1.4rem; } .portada,.panel,main>form,.directorio { border-radius: 18px; }
-.portada { background: var(--azul); color: white; padding: clamp(2rem,5vw,4.5rem); display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; overflow: hidden; gap: 2rem; }
-.portada h1 { font: 500 clamp(3.2rem,7vw,5.8rem)/.98 "DM Serif Text",Georgia,serif; letter-spacing: -.055em; }
-.portada p { margin: 1.3rem 0 1.7rem; color: #e1edf0; max-width: 29rem; }
-.boton,button { display: inline-block; background: var(--azul); color: white; border: none; padding: .72rem 1.2rem; border-radius: 8px; font: inherit; font-weight: 650; cursor: pointer; }
-.portada .boton { background: var(--menta); color: var(--tinta); }
-.ilustracion { position: relative; justify-self: center; width: min(23vw,255px); aspect-ratio: 1; border-radius: 50%; background: #285175; }
-.carpeta,.ficha { position: absolute; border-radius: 9%; width: 66%; height: 80%; }
-.carpeta { background: #71adbb; transform: rotate(-17deg); top: 12%; left: 10%; }
-.ficha { background: #edf8f3; transform: rotate(10deg); top: 6%; left: 23%; padding: 10%; box-shadow: 0 12px 25px #09283a33; }
-.ficha b { font-size: 2.3rem; color: #21776e; } .ficha i { display: block; height: 5%; background: #9dbbb5; margin: 11% 0; border-radius: 5px; } .ficha i:last-child { width: 62%; }
-.directorio,.panel,main>form { background: white; border: 1px solid var(--borde); padding: clamp(1.2rem,3vw,2.4rem); }
-.directorio { margin-top: 1.2rem; display: flex; align-items: center; justify-content: space-between; } .directorio p,.cabecera p { margin: .4rem 0 0; color: #506775; }
-.directorio span { font-size: 1.6rem; padding: .15rem .8rem; background: #e0f3ed; border-radius: 50%; }
-.cabecera { justify-content: space-between; } .tabla { overflow-x: auto; margin-top: 2rem; }
-table { border-collapse: collapse; width: 100%; } th,td { padding: .9rem; text-align: left; border-bottom: 1px solid var(--borde); } thead { background: #edf4f2; }
-.vacio { padding: 2.5rem 1rem; margin-top: 2rem; text-align: center; background: #f2f7f5; border-radius: 10px; }
-.vacio p { margin-bottom: 0; } .formulario { max-width: 800px; margin: auto; }
-fieldset { border: 0; border-top: 1px solid var(--borde); margin: 1.6rem 0; padding: 1rem 0 0; }
-legend { font-weight: 700; padding-right: .75rem; } .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-label { display: block; margin-bottom: .25rem; font-weight: 600; } input { width: 100%; font: inherit; border: 1px solid #93a8b1; border-radius: 7px; padding: .62rem; }
-:focus-visible { outline: 3px solid #23867f; outline-offset: 2px; } .errorlist { color: #992e38; } .peligro { background: #973d42; }
-@media (max-width: 650px) { .campos,.portada { grid-template-columns: 1fr; } .ilustracion { display: none; } header,nav { gap: .2rem; } }
+* {box-sizing:border-box}
+:root {--ink:#203e34;--muted:#53665b;--paper:#f7f6ef;--line:#d8ddd1;--pine:#173c32;--rust:#924832;--serif:"Baskervville",Georgia,serif}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
+a {color:var(--pine)} a:hover {text-decoration:underline}
+.sidebar {position:fixed;inset:0 auto 0 0;width:222px;background:var(--pine);padding:34px 20px;color:white}
+.marca {display:flex;align-items:center;gap:9px;color:#fff9e8;font:1.55rem var(--serif);text-decoration:none;white-space:nowrap}
+.simbolo {font:2.6rem/1 Georgia;color:#e4c89e}
+nav {margin-top:58px;display:grid;gap:7px} nav a {display:flex;align-items:center;gap:12px;padding:11px 12px;color:#e5eee6;text-decoration:none;border-radius:7px}
+nav a span {width:22px;text-align:center;font:1.45rem/1 Georgia}
+nav a[aria-current],nav a:hover {color:white;background:#34594b;text-decoration:none}
+main {margin-left:222px;padding:0 clamp(20px,4vw,70px) 48px;max-width:1750px}
+.barra {display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:77px;color:var(--muted);font-size:.88rem}
+.barra b {padding:0 .65rem;font-weight:400;color:#9aa99b}
+h1,h2,h3,p {margin:0} h1,h2,h3 {font-family:var(--serif);font-weight:500;line-height:1.08}
+h1 {font-size:clamp(2.6rem,4.3vw,4.6rem);letter-spacing:-.045em} h2 {font-size:clamp(1.9rem,2.6vw,2.8rem);letter-spacing:-.045em} h3 {font-size:1.5rem}
+.portada {display:grid;grid-template-columns:.94fr 1.06fr;background:#e9eade;border:1px solid #d9ddcf;border-radius:20px;overflow:hidden}
+.presentacion {padding:clamp(30px,4.6vw,80px) clamp(25px,3.8vw,66px);align-self:center}
+.presentacion h1 {font-size:clamp(3.2rem,5.4vw,6.7rem);line-height:.98}
+.presentacion em {color:var(--rust);font-weight:400}
+.presentacion p {max-width:31ch;margin:1.3rem 0 1.7rem;color:var(--muted)}
+.portada img {display:block;width:100%;height:100%;min-height:335px;object-fit:cover}
+.boton,button {display:inline-block;text-decoration:none;border:0;border-radius:7px;background:var(--pine);color:white;font:600 .95rem/1.35 inherit;font-family:inherit;font-size:.97rem;font-weight:600;padding:13px 20px;cursor:pointer}
+.boton:hover,button:hover {background:#315748;text-decoration:none}
+.panel,main>form {background:#fffefa;border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,48px)}
+.recientes {margin-top:24px} .cabecera,.acciones,.fila,.vacio {display:flex;align-items:center;gap:16px}.cabecera {justify-content:space-between;flex-wrap:wrap}
+.cabecera p,.vacio p,.formulario>p {color:var(--muted);margin-top:.5rem}
+.enlace {font-size:.94rem;font-weight:600}
+.vacio,.fila {border-top:1px solid var(--line);padding:22px 0 0;margin-top:20px}
+.folio,.inicial {display:grid;place-items:center;flex:none;width:48px;height:52px;background:#f1e5d7;color:var(--rust);border-radius:8px;font-weight:650}
+.fila {text-decoration:none}.fila small {display:block;color:var(--muted)}.flecha {margin-left:auto}
+.tabla {margin-top:1.6rem;overflow-x:auto}table {width:100%;border-collapse:collapse;text-align:left}
+th,td {padding:14px 12px;border-bottom:1px solid var(--line)}thead {background:#eef0e7;color:var(--muted);font-size:.9rem}
+.formulario,main>form {max-width:850px}fieldset {border:0;border-top:1px solid var(--line);margin:1.8rem 0;padding:1.25rem 0 0}
+legend {font:1.5rem var(--serif);padding-right:.75rem}
+.campos {display:grid;grid-template-columns:1fr 1fr;gap:18px}label {display:block;font-weight:600;margin-bottom:5px}
+input {font:inherit;width:100%;border:1px solid #a9b5a7;border-radius:7px;padding:.65rem;background:#fffefa;color:var(--ink)}
+.errorlist {color:#9a382d}.peligro {background:#994b36}.acciones {flex-wrap:wrap}:focus-visible {outline:3px solid #c38849;outline-offset:3px}
+@media(max-width:980px){.sidebar {width:185px;padding:26px 13px}main {margin-left:185px}.presentacion {padding:30px 22px}}
+@media(max-width:720px){.sidebar {position:static;width:auto;padding:14px 4%}.marca {font-size:1.35rem}.simbolo {font-size:1.9rem}nav {display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}nav a {font-size:.88rem;gap:4px;padding:5px 8px}nav a span {width:auto}main {margin:0;padding:0 4% 32px}.barra {min-height:54px}.portada {grid-template-columns:1fr}.portada img {max-height:210px;min-height:0;aspect-ratio:2.3}.presentacion h1 {font-size:3.6rem}.campos {grid-template-columns:1fr}}

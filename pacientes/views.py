@@ -8,6 +8,12 @@ from .models import Paciente
 class Inicio(TemplateView):
     template_name = "pacientes/inicio.html"
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["total"] = Paciente.objects.count()
+        context["recientes"] = Paciente.objects.order_by("-pk")[:3]
+        return context
+
 
 class Listado(ListView):
     model = Paciente

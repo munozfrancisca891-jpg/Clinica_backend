@@ -1,18 +1,20 @@
 {% extends "pacientes/base.html" %}
+{% load static %}
 {% block contenido %}
 <section class="portada">
-    <div>
-        <h1>Registro de<br>pacientes</h1>
-        <p>Abre una ficha para registrar los datos personales y de contacto de un paciente.</p>
+    <div class="presentacion">
+        <h1>Registro de<br><em>pacientes</em></h1>
+        <p>Administra las fichas y los datos de contacto de tus pacientes.</p>
         <a class="boton" href="{% url 'crear' %}">＋ Registrar paciente</a>
     </div>
-    <div class="ilustracion" aria-hidden="true">
-        <div class="carpeta"></div>
-        <div class="ficha"><b>✚</b><i></i><i></i><i></i></div>
-    </div>
+    <img src="{% static 'pacientes/recepcion.jpg' %}" alt="Recepción de la clínica con un mesón de terracota y luz natural">
 </section>
-<a class="directorio" href="{% url 'listado' %}">
-    <div><h2>Directorio de pacientes</h2><p>Consulta las fichas y actualiza sus datos.</p></div>
-    <span aria-hidden="true">→</span>
-</a>
+<section class="panel recientes">
+    <div class="cabecera"><div><h2>Últimas fichas</h2><p>{{ total }} paciente{{ total|pluralize:"s" }} en el directorio</p></div><a class="enlace" href="{% url 'listado' %}">Ver directorio →</a></div>
+    {% for paciente in recientes %}
+    <a class="fila" href="{% url 'editar' paciente.pk %}"><span class="inicial">{{ paciente.nombre|first }}{{ paciente.apellidos|first }}</span><span><strong>{{ paciente }}</strong><small>{{ paciente.correo }}</small></span><span class="flecha">→</span></a>
+    {% empty %}
+    <div class="vacio"><span class="folio" aria-hidden="true">＋</span><div><h3>Tu primera ficha</h3><p>Cuando registres un paciente, su ficha aparecerá aquí.</p></div></div>
+    {% endfor %}
+</section>
 {% endblock %}
