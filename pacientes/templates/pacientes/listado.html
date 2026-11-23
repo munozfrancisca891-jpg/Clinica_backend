@@ -1,8 +1,22 @@
 {% extends "pacientes/base.html" %}
 {% block titulo %}Pacientes{% endblock %}
 {% block contenido %}
-<h1>Pacientes</h1><a class="boton" href="{% url 'crear' %}">Registrar paciente</a>
-{% if pacientes %}<div class="tabla"><table><thead><tr><th>Paciente</th><th>Nacimiento</th><th>Teléfono</th><th>Correo</th><th>Acciones</th></tr></thead><tbody>
-{% for paciente in pacientes %}<tr><td>{{ paciente }}</td><td>{{ paciente.fecha_nacimiento|date:"d/m/Y" }}</td><td>{{ paciente.telefono }}</td><td>{{ paciente.correo }}</td><td><a href="{% url 'editar' paciente.pk %}">Editar</a> · <a href="{% url 'eliminar' paciente.pk %}">Eliminar</a></td></tr>{% endfor %}
-</tbody></table></div>{% else %}<p>Aún no hay pacientes registrados.</p>{% endif %}
+<section class="panel">
+    <div class="cabecera">
+        <div><h1>Directorio de pacientes</h1><p>Pacientes registrados · {{ pacientes|length }}</p></div>
+        <a class="boton" href="{% url 'crear' %}">＋ Registrar paciente</a>
+    </div>
+    {% if pacientes %}
+    <div class="tabla"><table>
+        <thead><tr><th>Paciente</th><th>Nacimiento</th><th>Teléfono</th><th>Correo</th><th>Acciones</th></tr></thead>
+        <tbody>
+        {% for paciente in pacientes %}
+            <tr><th scope="row">{{ paciente }}</th><td>{{ paciente.fecha_nacimiento|date:"d/m/Y" }}</td>
+                <td>{{ paciente.telefono }}</td><td>{{ paciente.correo }}</td>
+                <td><a href="{% url 'editar' paciente.pk %}">Editar</a> · <a href="{% url 'eliminar' paciente.pk %}">Eliminar</a></td></tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+    {% else %}<div class="vacio"><h2>Aún no hay fichas</h2><p>Usa «Registrar paciente» para agregar la primera.</p></div>{% endif %}
+</section>
 {% endblock %}

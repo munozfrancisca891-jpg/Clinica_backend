@@ -1,5 +1,18 @@
 {% extends "pacientes/base.html" %}
-{% block titulo %}Inicio{% endblock %}
 {% block contenido %}
-<h1>Gestión de pacientes</h1><p>Consulta los datos de contacto o registra a un paciente en la clínica.</p><div class="acciones"><a class="boton" href="{% url 'crear' %}">Registrar paciente</a><a href="{% url 'listado' %}">Ver pacientes</a></div>
+<section class="portada">
+    <div>
+        <h1>Registro de<br>pacientes</h1>
+        <p>Abre una ficha para registrar los datos personales y de contacto de un paciente.</p>
+        <a class="boton" href="{% url 'crear' %}">＋ Registrar paciente</a>
+    </div>
+    <div class="ilustracion" aria-hidden="true">
+        <div class="carpeta"></div>
+        <div class="ficha"><b>✚</b><i></i><i></i><i></i></div>
+    </div>
+</section>
+<a class="directorio" href="{% url 'listado' %}">
+    <div><h2>Directorio de pacientes</h2><p>Consulta las fichas y actualiza sus datos.</p></div>
+    <span aria-hidden="true">→</span>
+</a>
 {% endblock %}
