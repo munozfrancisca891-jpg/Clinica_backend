@@ -1,4 +1,5 @@
 import re
+import unicodedata
 
 from django import forms
 from django.utils import timezone
@@ -39,4 +40,19 @@ class PacienteForm(forms.ModelForm):
         if fecha > timezone.localdate():
             raise forms.ValidationError("La fecha de nacimiento debe ser hoy o anterior.")
         return fecha
+
+    def _limpiar_nombre(self, campo):
+        valor = unicodedata.normalize("NFC", self.cleaned_data[campo])
+        partes = re.split(r"[ ’'-]", valor)
+        if not all(parte.isalpha() for parte in partes):
+            raise forms.ValidationError("Usa letras y separa los nombres con espacios, guiones o apóstrofes.")
+        if sum(map(len, partes)) < 2:
+            raise forms.ValidationError("Ingresa al menos dos letras.")
+        return valor
+
+    def clean_nombre(self):
+        return self._limpiar_nombre("nombre")
+
+    def clean_apellidos(self):
+        return self._limpiar_nombre("apellidos")
 
