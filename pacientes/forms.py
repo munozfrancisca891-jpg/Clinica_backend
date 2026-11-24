@@ -7,6 +7,27 @@ from .models import Paciente
 
 
 class PacienteForm(forms.ModelForm):
+    telefono = forms.RegexField(
+        label="Teléfono",
+        regex=r"\A[0-9]{9}\Z",
+        widget=forms.TextInput(attrs={
+            "type": "tel",
+            "inputmode": "numeric",
+            "maxlength": "9",
+            "pattern": "[0-9]{9}",
+            "placeholder": "Ej. 965183440",
+            "title": "Ingresa 9 dígitos sin +56 ni espacios.",
+        }),
+        error_messages={"invalid": "Ingresa 9 dígitos sin +56 ni espacios."},
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        telefono = self.initial.get("telefono", "")
+        compacto = re.sub(r"[ ()-]", "", telefono)
+        if re.fullmatch(r"(?:\+56)?[0-9]{9}", compacto):
+            self.initial["telefono"] = compacto.removeprefix("+56")
+
     class Meta:
         model = Paciente
         fields = ["nombre", "apellidos", "fecha_nacimiento", "telefono", "correo"]
@@ -19,8 +40,3 @@ class PacienteForm(forms.ModelForm):
             raise forms.ValidationError("La fecha de nacimiento debe ser hoy o anterior.")
         return fecha
 
-    def clean_telefono(self):
-        telefono = self.cleaned_data["telefono"]
-        if not re.fullmatch(r"\+?[0-9 ()-]+", telefono) or not 7 <= sum(c.isdigit() for c in telefono) <= 15:
-            raise forms.ValidationError("Ingresa un teléfono con entre 7 y 15 dígitos.")
-        return telefono
