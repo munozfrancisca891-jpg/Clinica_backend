@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Inicio{% endblock %} · Clínica Oliva</title>
+    <link rel="stylesheet" href="{% static 'pacientes/clinica.css' %}?v=3">
+</head>
+<body>
+<aside class="sidebar">
+    <a class="marca" href="{% url 'inicio' %}"><span class="simbolo" aria-hidden="true">✳</span><span>Clínica Oliva</span></a>
+    <nav aria-label="Principal">
+        <a href="{% url 'inicio' %}" {% if request.resolver_match.url_name == 'inicio' %}aria-current="page"{% endif %}><span aria-hidden="true">⌂</span> Inicio</a>
+        <a href="{% url 'listado' %}" {% if request.resolver_match.url_name == 'listado' %}aria-current="page"{% endif %}><span aria-hidden="true">☷</span> Directorio</a>
+        <a href="{% url 'crear' %}" {% if request.resolver_match.url_name == 'crear' %}aria-current="page"{% endif %}><span aria-hidden="true">＋</span> Registrar paciente</a>
+    </nav>
+</aside>
+<main>
+    <header class="barra"><span>Clínica Oliva <b>/</b> {% block ubicacion %}{{ request.resolver_match.url_name|capfirst }}{% endblock %}</span><time>{% now "j \d\e F, Y" %}</time></header>
+    {% block contenido %}{% endblock %}
+</main>
+</body>
+</html>
