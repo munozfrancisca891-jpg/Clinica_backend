@@ -1,4 +1,42 @@
 * {box-sizing:border-box}
+.acceso {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 4vw;
+}
+.acceso main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(100%, 1060px);
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fffefa;
+}
+.acceso section {
+    padding: clamp(24px, 5vw, 72px);
+    min-width: 0;
+}
+.acceso .marca { color: var(--pine); margin-bottom: 3rem; }
+.acceso .simbolo { color: var(--rust); }
+.acceso h1 { font-size: clamp(2.4rem, 4vw, 3.6rem); margin-bottom: 2rem; }
+.acceso label { margin-top: 1.2rem; }
+.acceso button { margin-top: 2rem; width: 100%; }
+.acceso img { width: 100%; height: 100%; min-width: 0; object-fit: cover; }
+.salida { margin-top: 2rem; padding: 1rem 12px; border-top: 1px solid #ffffff40; }
+.salida span { display: block; overflow-wrap: anywhere; }
+.salida button { padding: 8px 0; color: #fff; text-decoration: underline; }
+.fila > span, .tabla th[scope="row"], .tabla td, .formulario > p, main > p {
+    overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+    .acceso main { grid-template-columns: 1fr; }
+    .acceso img { display: none; }
+    .salida { margin: 0; padding: 0 8px; display: flex; align-items: center; gap: 1rem; }
+}
 :root {--ink:#203e34;--muted:#53665b;--paper:#f7f6ef;--line:#d8ddd1;--pine:#173c32;--rust:#924832;--serif:"Baskervville",Georgia,serif}
 body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}
 a {color:var(--pine)} a:hover {text-decoration:underline}

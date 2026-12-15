@@ -1,8 +1,25 @@
+from django.contrib.auth.views import LoginView
+from django.db import transaction
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, TemplateView, UpdateView
 
 from .forms import PacienteForm
-from .models import Paciente
+from .models import Paciente, SesionWeb
+
+
+class Ingresar(LoginView):
+    template_name = "pacientes/login.html"
+    redirect_authenticated_user = True
+
+    @transaction.atomic
+    def form_valid(self, form):
+        respuesta = super().form_valid(form)
+        self.request.session.save()
+        SesionWeb.objects.create(
+            usuario=self.request.user,
+            sesion_id=self.request.session.session_key,
+        )
+        return respuesta
 
 
 class Inicio(TemplateView):

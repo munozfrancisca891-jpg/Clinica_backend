@@ -53,6 +53,14 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'clinica.urls'
 
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'inicio'
+LOGOUT_REDIRECT_URL = 'login'
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+SESSION_COOKIE_AGE = 7 * 24 * 60 * 60
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False
+SESSION_COOKIE_NAME = 'clinica_sessionid'
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -80,6 +88,9 @@ DATABASES = {
         'NAME': 'clinica_medica',
         'HOST': '127.0.0.1',
         'PORT': '3307',
+        'OPTIONS': {
+            'init_command': "SET SESSION sql_mode = CONCAT_WS(',', NULLIF(@@sql_mode, ''), 'STRICT_TRANS_TABLES')",
+        },
         'USER': os.environ.get('CLINICA_DB_USER', 'root'),
         'PASSWORD': os.environ.get('CLINICA_DB_PASSWORD', ''),
     }
