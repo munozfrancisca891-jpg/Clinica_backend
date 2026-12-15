@@ -37,6 +37,8 @@ class PacienteForm(forms.ModelForm):
 
     def clean_fecha_nacimiento(self):
         fecha = self.cleaned_data["fecha_nacimiento"]
+        if fecha.year < 1000:
+            raise forms.ValidationError("Ingresa una fecha compatible con MySQL desde el año 1000.")
         if fecha > timezone.localdate():
             raise forms.ValidationError("La fecha de nacimiento debe ser hoy o anterior.")
         return fecha

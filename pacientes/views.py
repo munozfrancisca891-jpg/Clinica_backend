@@ -1,7 +1,9 @@
-from django.contrib.auth.views import LoginView
+from django.contrib.auth.views import LoginView, LogoutView
 from django.db import transaction
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, TemplateView, UpdateView
+
+from rest_framework.authtoken.models import Token
 
 from .forms import PacienteForm
 from .models import Paciente, SesionWeb
@@ -20,6 +22,14 @@ class Ingresar(LoginView):
             sesion_id=self.request.session.session_key,
         )
         return respuesta
+
+
+class Salir(LogoutView):
+    @transaction.atomic
+    def post(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            Token.objects.filter(user=request.user).delete()
+        return super().post(request, *args, **kwargs)
 
 
 class Inicio(TemplateView):
