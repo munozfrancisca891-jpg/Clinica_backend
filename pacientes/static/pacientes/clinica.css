@@ -1,4 +1,40 @@
 * {box-sizing:border-box}
+.campo, .formulario fieldset, .fila > span, .cabecera > div { min-width: 0; }
+.campo small { display: block; margin-top: 4px; color: var(--muted); }
+.campo input[aria-invalid="true"] { border-color: #994b36; }
+.campo .errorlist { list-style: none; margin: 4px 0; padding: 0; }
+.tabla .opciones { white-space: nowrap; }
+.opciones a { display: inline-block; padding: 8px 4px; font-weight: 600; }
+.opciones a:last-child { color: var(--rust); margin-left: 8px; }
+.tabla td[data-label="Nacimiento"], .tabla td[data-label="Teléfono"] { white-space: nowrap; }
+.portada .presentacion, .portada img { min-width: 0; }
+.sidebar { overflow-y: auto; }
+.portada .presentacion h1 { font-size: clamp(2.2rem, 4.7vw, 5.8rem); }
+@media (max-width: 1100px) {
+    .tabla table, .tabla tbody, .tabla tr, .tabla th, .tabla td { display: block; }
+    .tabla thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .tabla tr { border-top: 1px solid var(--line); padding: 16px 0; }
+    .tabla th, .tabla td { border: 0; padding: 3px 0; }
+    .tabla th { font-size: 1.15rem; }
+    .tabla td[data-label]::before {
+        content: attr(data-label) " · ";
+        color: var(--muted);
+        font-size: .9rem;
+    }
+    .tabla .opciones { padding-top: 8px; }
+}
+@media (max-width: 720px) {
+    .panel h1 { font-size: clamp(1.85rem, 8vw, 2.6rem); }
+    .portada .presentacion h1 { font-size: clamp(2.4rem, 12vw, 3.6rem); }
+    .panel .fila { gap: 10px; }
+    .barra time { text-align: right; }
+}
 .acceso {
     display: grid;
     place-items: center;

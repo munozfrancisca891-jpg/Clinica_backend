@@ -1,10 +1,24 @@
 import re
 import unicodedata
+from datetime import date, timedelta
 
 from django import forms
 from django.utils import timezone
 
 from .models import Paciente
+
+MAX_PALABRAS = {"nombre": 5, "apellidos": 6}
+EDAD_MAXIMA = 120
+
+
+def primera_fecha_permitida(hoy):
+    # Una persona de 120 años sigue dentro del límite hasta su próximo cumpleaños.
+    anio = hoy.year - EDAD_MAXIMA - 1
+    try:
+        limite = hoy.replace(year=anio)
+    except ValueError:
+        limite = date(anio, 2, 28)
+    return limite + timedelta(days=1)
 
 
 class PacienteForm(forms.ModelForm):
@@ -24,6 +38,12 @@ class PacienteForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        hoy = timezone.localdate()
+        fecha = self.fields["fecha_nacimiento"]
+        fecha.widget.attrs.update(min=primera_fecha_permitida(hoy).isoformat(), max=hoy.isoformat())
+        for campo, maximo in MAX_PALABRAS.items():
+            self.fields[campo].help_text = f"Hasta {maximo} palabras."
+        self.fields["telefono"].help_text = "9 dígitos, sin +56 ni espacios."
         telefono = self.initial.get("telefono", "")
         compacto = re.sub(r"[ ()-]", "", telefono)
         if re.fullmatch(r"(?:\+56)?[0-9]{9}", compacto):
@@ -37,14 +57,18 @@ class PacienteForm(forms.ModelForm):
 
     def clean_fecha_nacimiento(self):
         fecha = self.cleaned_data["fecha_nacimiento"]
-        if fecha.year < 1000:
-            raise forms.ValidationError("Ingresa una fecha compatible con MySQL desde el año 1000.")
-        if fecha > timezone.localdate():
+        hoy = timezone.localdate()
+        if fecha < primera_fecha_permitida(hoy):
+            raise forms.ValidationError(f"La edad máxima permitida es de {EDAD_MAXIMA} años.")
+        if fecha > hoy:
             raise forms.ValidationError("La fecha de nacimiento debe ser hoy o anterior.")
         return fecha
 
     def _limpiar_nombre(self, campo):
         valor = unicodedata.normalize("NFC", self.cleaned_data[campo])
+        maximo = MAX_PALABRAS[campo]
+        if len(valor.split()) > maximo:
+            raise forms.ValidationError(f"Ingresa como máximo {maximo} palabras.")
         partes = re.split(r"[ ’'-]", valor)
         if not all(parte.isalpha() for parte in partes):
             raise forms.ValidationError("Usa letras y separa los nombres con espacios, guiones o apóstrofes.")

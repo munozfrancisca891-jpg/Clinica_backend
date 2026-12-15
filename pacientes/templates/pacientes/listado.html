@@ -11,9 +11,16 @@
         <thead><tr><th>Paciente</th><th>Nacimiento</th><th>Teléfono</th><th>Correo</th><th>Acciones</th></tr></thead>
         <tbody>
         {% for paciente in pacientes %}
-            <tr><th scope="row">{{ paciente }}</th><td>{{ paciente.fecha_nacimiento|date:"d/m/Y" }}</td>
-                <td>{{ paciente.telefono }}</td><td>{{ paciente.correo }}</td>
-                <td><a href="{% url 'editar' paciente.pk %}">Editar</a> · <a href="{% url 'eliminar' paciente.pk %}">Eliminar</a></td></tr>
+            <tr>
+                <th scope="row">{{ paciente }}</th>
+                <td data-label="Nacimiento">{{ paciente.fecha_nacimiento|date:"d/m/Y" }}</td>
+                <td data-label="Teléfono">{{ paciente.telefono }}</td>
+                <td data-label="Correo">{{ paciente.correo }}</td>
+                <td class="opciones">
+                    <a href="{% url 'editar' paciente.pk %}">Editar</a>
+                    <a href="{% url 'eliminar' paciente.pk %}">Eliminar</a>
+                </td>
+            </tr>
         {% endfor %}
         </tbody>
     </table></div>

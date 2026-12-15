@@ -7,7 +7,8 @@ from django.core.management import call_command
 from django.test import Client, TestCase
 from django.utils import timezone
 
-from .models import SesionWeb
+from .forms import PacienteForm, primera_fecha_permitida
+from .models import Paciente, SesionWeb
 
 
 class AccesoTests(TestCase):
@@ -47,3 +48,29 @@ class AccesoTests(TestCase):
         self.client.post("/login/", self.datos)
         Session.objects.update(expire_date=timezone.now() - timedelta(seconds=1))
         self.assertRedirects(self.client.get("/"), "/login/?next=/")
+
+    def test_validaciones_al_crear_y_editar(self):
+        self.client.post("/login/", self.datos)
+        datos = {
+            "nombre": "Ana María Flor Luz Paz",
+            "apellidos": "De la Fuente De la Cruz",
+            "fecha_nacimiento": primera_fecha_permitida(timezone.localdate()),
+            "telefono": "912345678",
+            "correo": "ana@example.com",
+        }
+        self.assertTrue(PacienteForm(datos).is_valid())
+        paciente = Paciente.objects.create(**datos)
+        invalidos = {
+            **datos,
+            "nombre": datos["nombre"] + " Sol",
+            "apellidos": datos["apellidos"] + " Soto",
+            "fecha_nacimiento": datos["fecha_nacimiento"] - timedelta(days=1),
+            "telefono": "1" * 1000,
+            "correo": "ana@",
+        }
+        for ruta in ("/pacientes/nuevo/", f"/pacientes/{paciente.pk}/editar/"):
+            respuesta = self.client.post(ruta, invalidos)
+            self.assertEqual(set(respuesta.context["form"].errors), set(datos))
+        paciente.refresh_from_db()
+        self.assertEqual(paciente.nombre, datos["nombre"])
+        self.assertEqual(Paciente.objects.count(), 1)

@@ -48,6 +48,9 @@ class PacientesAPITests(APITestCase):
         self.autenticar()
         for campo, valor in [
             ("nombre", ""), ("nombre", "Ana2"), ("nombre", "A" * 101),
+            ("nombre", "Ana María Flor Luz Paz Sol"),
+            ("apellidos", "De la Fuente De la Cruz Soto"),
+            ("fecha_nacimiento", "1800-01-01"),
             ("apellidos", ","), ("correo", "incompleto@"),
             ("telefono", "9" * 1000), ("telefono", "12345678"),
             ("fecha_nacimiento", "0999-01-01"), ("fecha_nacimiento", "2025-02-30"),
