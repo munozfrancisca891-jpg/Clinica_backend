@@ -96,7 +96,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'clinica_medica',
         'HOST': '127.0.0.1',
-        'PORT': '3307',
+        'PORT': os.environ.get('CLINICA_DB_PORT', '3307'),
         'OPTIONS': {
             'init_command': "SET SESSION sql_mode = CONCAT_WS(',', NULLIF(@@sql_mode, ''), 'STRICT_TRANS_TABLES')",
         },
