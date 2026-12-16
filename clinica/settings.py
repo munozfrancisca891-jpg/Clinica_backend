@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import json
 import os
 from pathlib import Path
 
@@ -126,6 +127,10 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+
+MYSQL_LOCAL = BASE_DIR / '.mysql-local.json'
+if MYSQL_LOCAL.exists():
+    DATABASES['default'].update(json.loads(MYSQL_LOCAL.read_text(encoding='utf-8')))
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/

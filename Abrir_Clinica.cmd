@@ -5,7 +5,7 @@ set "CLINICA_URL=http://127.0.0.1:8002/"
 title Presentacion - Clinica Oliva
 ".venv\Scripts\python.exe" manage.py primer_acceso
 if errorlevel 1 (
-    echo Revisa que MySQL este en verde en XAMPP.
+    echo Revisa que el servidor de la base de datos este encendido.
     pause
     exit /b 1
 )
