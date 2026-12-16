@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import json
 import os
 from pathlib import Path
 
@@ -38,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
+    'rest_framework.authtoken',
     'pacientes.apps.PacientesConfig',
 ]
 
@@ -52,6 +55,23 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'clinica.urls'
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': ['rest_framework.authentication.TokenAuthentication'],
+    'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAuthenticated'],
+    'DEFAULT_RENDERER_CLASSES': ['rest_framework.renderers.JSONRenderer'],
+    'DEFAULT_PARSER_CLASSES': ['rest_framework.parsers.JSONParser'],
+}
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'inicio'
+LOGOUT_REDIRECT_URL = 'login'
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+SESSION_COOKIE_AGE = 7 * 24 * 60 * 60
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False
+SESSION_COOKIE_NAME = 'clinica_sessionid'
+CSRF_COOKIE_NAME = 'clinica_csrftoken'
+CSRF_FAILURE_VIEW = 'pacientes.views.error_csrf'
 
 TEMPLATES = [
     {
@@ -79,7 +99,10 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'clinica_medica',
         'HOST': '127.0.0.1',
-        'PORT': '3307',
+        'PORT': os.environ.get('CLINICA_DB_PORT', '3307'),
+        'OPTIONS': {
+            'init_command': "SET SESSION sql_mode = CONCAT_WS(',', NULLIF(@@sql_mode, ''), 'STRICT_TRANS_TABLES')",
+        },
         'USER': os.environ.get('CLINICA_DB_USER', 'root'),
         'PASSWORD': os.environ.get('CLINICA_DB_PASSWORD', ''),
     }
@@ -104,6 +127,10 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+
+MYSQL_LOCAL = BASE_DIR / '.mysql-local.json'
+if MYSQL_LOCAL.exists():
+    DATABASES['default'].update(json.loads(MYSQL_LOCAL.read_text(encoding='utf-8')))
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/

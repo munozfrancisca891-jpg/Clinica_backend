@@ -1,6 +1,8 @@
 {% extends "pacientes/base.html" %}
+{% load static %}
 {% block titulo %}Editar ficha{% endblock %}
 {% block contenido %}
+<script defer src="{% static 'pacientes/validar.js' %}"></script>
 <section class="panel formulario">
     <h1>Editar ficha</h1>
     <p>{{ object }} · Ficha {{ object.pk }}</p>

@@ -1,5 +1,8 @@
 <div class="campo">
     {{ campo.label_tag }}
     {{ campo }}
-    {{ campo.errors }}
+    {% if campo.help_text %}
+        <small id="{{ campo.auto_id }}_helptext">{{ campo.help_text }}</small>
+    {% endif %}
+    <div class="errorlist" id="{{ campo.auto_id }}_error" aria-live="polite">{{ campo.errors|join:" " }}</div>
 </div>

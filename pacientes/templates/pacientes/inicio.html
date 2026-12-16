@@ -12,7 +12,14 @@
 <section class="panel recientes">
     <div class="cabecera"><div><h2>Últimas fichas</h2><p>{{ total }} paciente{{ total|pluralize:"s" }} en el directorio</p></div><a class="enlace" href="{% url 'listado' %}">Ver directorio →</a></div>
     {% for paciente in recientes %}
-    <a class="fila" href="{% url 'editar' paciente.pk %}"><span class="inicial">{{ paciente.nombre|first }}{{ paciente.apellidos|first }}</span><span><strong>{{ paciente }}</strong><small>{{ paciente.correo }}</small></span><span class="flecha">→</span></a>
+    <a class="fila" href="{% url 'editar' paciente.pk %}">
+        <span class="inicial">{{ paciente.nombre|first }}{{ paciente.apellidos|first }}</span>
+        <span>
+            <strong title="{{ paciente }}">{{ paciente.nombre|truncatechars:36 }} {{ paciente.apellidos|truncatechars:36 }}</strong>
+            <small>{{ paciente.correo }}</small>
+        </span>
+        <span class="flecha">→</span>
+    </a>
     {% empty %}
     <div class="vacio"><span class="folio" aria-hidden="true">＋</span><div><h3>Tu primera ficha</h3><p>Cuando registres un paciente, su ficha aparecerá aquí.</p></div></div>
     {% endfor %}

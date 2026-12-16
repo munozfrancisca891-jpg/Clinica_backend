@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión · Clínica Oliva</title>
+    <link rel="stylesheet" href="{% static 'pacientes/clinica.css' %}?v=5">
+</head>
+<body class="acceso">
+    <main>
+        <section>
+            <div class="marca"><span class="simbolo" aria-hidden="true">✳</span> Clínica Oliva</div>
+            <h1>Iniciar sesión</h1>
+            {% if request.GET.renovar and request.method == "GET" %}
+                <p role="alert">Actualizamos el formulario por seguridad. Vuelve a ingresar tus datos.</p>
+            {% endif %}
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+                {% if form.non_field_errors %}
+                    <p class="errorlist" role="alert">Revisa tu usuario y contraseña e inténtalo de nuevo.</p>
+                {% endif %}
+                <label for="{{ form.username.id_for_label }}">Usuario</label>
+                {{ form.username }}{{ form.username.errors }}
+                <label for="{{ form.password.id_for_label }}">Contraseña</label>
+                {{ form.password }}{{ form.password.errors }}
+                <button type="submit">Ingresar</button>
+            </form>
+        </section>
+        <img src="{% static 'pacientes/recepcion.jpg' %}" alt="">
+    </main>
+</body>
+</html>
