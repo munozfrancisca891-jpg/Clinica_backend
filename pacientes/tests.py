@@ -76,7 +76,13 @@ class AccesoTests(TestCase):
             "correo": "ana@example.com",
         }
         self.assertTrue(PacienteForm(datos).is_valid())
+        for campo in ("nombre", "apellidos"):
+            self.assertTrue(PacienteForm({**datos, campo: "a" * 30}).is_valid())
+            self.assertIn(campo, PacienteForm({**datos, campo: "a" * 31}).errors)
         paciente = Paciente.objects.create(**datos)
+        for ruta in ("/pacientes/nuevo/", f"/pacientes/{paciente.pk}/editar/"):
+            respuesta = self.client.post(ruta, {**datos, "nombre": "a" * 100})
+            self.assertContains(respuesta, "Cada palabra puede tener hasta 30 caracteres.")
         invalidos = {
             **datos,
             "nombre": datos["nombre"] + " Sol",

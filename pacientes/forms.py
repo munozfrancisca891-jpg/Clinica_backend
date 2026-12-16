@@ -8,6 +8,7 @@ from django.utils import timezone
 from .models import Paciente
 
 MAX_PALABRAS = {"nombre": 5, "apellidos": 6}
+MAX_CARACTERES_POR_PALABRA = 30
 EDAD_MAXIMA = 120
 
 
@@ -42,7 +43,9 @@ class PacienteForm(forms.ModelForm):
         fecha = self.fields["fecha_nacimiento"]
         fecha.widget.attrs.update(min=primera_fecha_permitida(hoy).isoformat(), max=hoy.isoformat())
         for campo, maximo in MAX_PALABRAS.items():
-            self.fields[campo].help_text = f"Hasta {maximo} palabras."
+            self.fields[campo].help_text = (
+                f"Hasta {maximo} palabras de {MAX_CARACTERES_POR_PALABRA} caracteres cada una."
+            )
         self.fields["telefono"].help_text = "9 dígitos, sin +56 ni espacios."
         telefono = self.initial.get("telefono", "")
         compacto = re.sub(r"[ ()-]", "", telefono)
@@ -67,8 +70,13 @@ class PacienteForm(forms.ModelForm):
     def _limpiar_nombre(self, campo):
         valor = unicodedata.normalize("NFC", self.cleaned_data[campo])
         maximo = MAX_PALABRAS[campo]
-        if len(valor.split()) > maximo:
+        palabras = valor.split()
+        if len(palabras) > maximo:
             raise forms.ValidationError(f"Ingresa como máximo {maximo} palabras.")
+        if any(len(palabra) > MAX_CARACTERES_POR_PALABRA for palabra in palabras):
+            raise forms.ValidationError(
+                f"Cada palabra puede tener hasta {MAX_CARACTERES_POR_PALABRA} caracteres."
+            )
         partes = re.split(r"[ ’'-]", valor)
         if not all(parte.isalpha() for parte in partes):
             raise forms.ValidationError("Usa letras y separa los nombres con espacios, guiones o apóstrofes.")

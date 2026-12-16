@@ -49,6 +49,7 @@ class PacientesAPITests(APITestCase):
         for campo, valor in [
             ("nombre", ""), ("nombre", "Ana2"), ("nombre", "A" * 101),
             ("nombre", "Ana María Flor Luz Paz Sol"),
+            ("nombre", "a" * 31), ("apellidos", "Soto " + "b" * 31),
             ("apellidos", "De la Fuente De la Cruz Soto"),
             ("fecha_nacimiento", "1800-01-01"),
             ("apellidos", ","), ("correo", "incompleto@"),
@@ -64,6 +65,10 @@ class PacientesAPITests(APITestCase):
         self.assertFalse(Paciente.objects.exists())
         paciente = Paciente.objects.create(**self.ficha)
         ruta = f"{self.lista}{paciente.pk}/"
+        largo = {**self.ficha, "nombre": "a" * 100}
+        respuesta = self.client.put(ruta, largo, format="json")
+        self.assertEqual(respuesta.status_code, 400)
+        self.assertIn("nombre", respuesta.json())
         datos = {**self.ficha, "nombre": "123"}
         self.assertEqual(self.client.put(ruta, datos, format="json").status_code, 400)
         paciente.refresh_from_db()
