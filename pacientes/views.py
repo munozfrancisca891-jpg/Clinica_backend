@@ -1,12 +1,21 @@
 from django.contrib.auth.views import LoginView, LogoutView
 from django.db import transaction
-from django.urls import reverse_lazy
+from django.shortcuts import redirect
+from django.urls import reverse, reverse_lazy
+from django.views.csrf import csrf_failure
 from django.views.generic import CreateView, DeleteView, ListView, TemplateView, UpdateView
 
 from rest_framework.authtoken.models import Token
 
 from .forms import PacienteForm
 from .models import Paciente, SesionWeb
+
+
+def error_csrf(request, reason=""):
+    if request.path_info == reverse("login"):
+        # Descartar el envío anterior y obtener un formulario nuevo mediante GET.
+        return redirect(reverse("login", query={"renovar": "1"}))
+    return csrf_failure(request, reason=reason)
 
 
 class Ingresar(LoginView):

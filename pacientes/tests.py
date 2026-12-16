@@ -44,6 +44,23 @@ class AccesoTests(TestCase):
         self.assertFalse(SesionWeb.objects.exists())
         self.assertRedirects(self.client.get("/"), "/login/?next=/")
 
+    def test_login_con_formulario_antiguo(self):
+        navegador = Client(enforce_csrf_checks=True)
+        anterior = navegador.get("/login/").context["csrf_token"]
+        navegador.cookies.clear()
+        navegador.get("/login/")
+        respuesta = navegador.post("/login/", {
+            **self.datos, "csrfmiddlewaretoken": str(anterior),
+        }, follow=True)
+        self.assertContains(respuesta, "Actualizamos el formulario")
+        self.assertFalse(SesionWeb.objects.exists())
+        nuevo = respuesta.context["csrf_token"]
+        respuesta = navegador.post("/login/", {
+            **self.datos, "csrfmiddlewaretoken": str(nuevo),
+        })
+        self.assertRedirects(respuesta, "/")
+        self.assertEqual(navegador.post("/salir/").status_code, 403)
+
     def test_sesion_expirada(self):
         self.client.post("/login/", self.datos)
         Session.objects.update(expire_date=timezone.now() - timedelta(seconds=1))

@@ -69,6 +69,8 @@ SESSION_ENGINE = 'django.contrib.sessions.backends.db'
 SESSION_COOKIE_AGE = 7 * 24 * 60 * 60
 SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 SESSION_COOKIE_NAME = 'clinica_sessionid'
+CSRF_COOKIE_NAME = 'clinica_csrftoken'
+CSRF_FAILURE_VIEW = 'pacientes.views.error_csrf'
 
 TEMPLATES = [
     {
