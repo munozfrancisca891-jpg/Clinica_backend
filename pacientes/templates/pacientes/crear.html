@@ -1,6 +1,8 @@
 {% extends "pacientes/base.html" %}
+{% load static %}
 {% block titulo %}Registrar paciente{% endblock %}
 {% block contenido %}
+<script defer src="{% static 'pacientes/validar.js' %}"></script>
 <section class="panel formulario">
     <h1>Registrar paciente</h1>
     <p>Completa los datos del paciente para abrir su ficha.</p>

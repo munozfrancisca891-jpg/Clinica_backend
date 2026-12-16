@@ -77,10 +77,16 @@ class AccesoTests(TestCase):
         }
         self.assertTrue(PacienteForm(datos).is_valid())
         for campo in ("nombre", "apellidos"):
-            self.assertTrue(PacienteForm({**datos, campo: "a" * 30}).is_valid())
-            self.assertIn(campo, PacienteForm({**datos, campo: "a" * 31}).errors)
+            self.assertTrue(PacienteForm({**datos, campo: "ab" * 15}).is_valid())
+            self.assertIn(campo, PacienteForm({**datos, campo: "ab" * 15 + "a"}).errors)
         paciente = Paciente.objects.create(**datos)
         for ruta in ("/pacientes/nuevo/", f"/pacientes/{paciente.pk}/editar/"):
+            ejemplo = {
+                "nombre": "Franciscaaaaaa", "apellidos": "aaaaaaa",
+                "fecha_nacimiento": "1110-01-01", "telefono": "", "correo": "lukkkkk",
+            }
+            respuesta = self.client.post(ruta, ejemplo)
+            self.assertEqual(set(respuesta.context["form"].errors), set(ejemplo))
             respuesta = self.client.post(ruta, {**datos, "nombre": "a" * 100})
             self.assertContains(respuesta, "Cada palabra puede tener hasta 30 caracteres.")
         invalidos = {
@@ -97,3 +103,14 @@ class AccesoTests(TestCase):
         paciente.refresh_from_db()
         self.assertEqual(paciente.nombre, datos["nombre"])
         self.assertEqual(Paciente.objects.count(), 1)
+
+        correctos = {**datos, "nombre": "Ana", "apellidos": "Soto", "fecha_nacimiento": "2006-01-01"}
+        self.assertRedirects(self.client.post("/pacientes/nuevo/", correctos), "/pacientes/")
+        nueva = Paciente.objects.get(nombre="Ana")
+        correctos["telefono"] = "987654321"
+        self.assertRedirects(
+            self.client.post(f"/pacientes/{nueva.pk}/editar/", correctos), "/pacientes/"
+        )
+        nueva.refresh_from_db()
+        self.assertEqual(nueva.telefono, "987654321")
+        self.assertEqual(Paciente.objects.count(), 2)

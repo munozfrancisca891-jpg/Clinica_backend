@@ -5,6 +5,8 @@ from .models import Paciente
 
 
 class PacienteSerializer(serializers.ModelSerializer):
+    telefono = serializers.CharField(trim_whitespace=False, max_length=9)
+
     class Meta:
         model = Paciente
         fields = ["id", *PacienteForm.Meta.fields]

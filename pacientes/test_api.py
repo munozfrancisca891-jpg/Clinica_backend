@@ -49,6 +49,10 @@ class PacientesAPITests(APITestCase):
         for campo, valor in [
             ("nombre", ""), ("nombre", "Ana2"), ("nombre", "A" * 101),
             ("nombre", "Ana María Flor Luz Paz Sol"),
+            ("nombre", "Franciscaaaaaa"), ("apellidos", "aaAAa"),
+            ("telefono", "000000000"), ("telefono", "9123456789"),
+            ("correo", "ana@localhost"), ("correo", "ana@dominio.123"),
+            ("fecha_nacimiento", "1110-01-01"),
             ("nombre", "a" * 31), ("apellidos", "Soto " + "b" * 31),
             ("apellidos", "De la Fuente De la Cruz Soto"),
             ("fecha_nacimiento", "1800-01-01"),
